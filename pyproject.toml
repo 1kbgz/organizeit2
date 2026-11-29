@@ -157,6 +157,7 @@ verbose = true
 abi3 = true
 module = "organizeit2"
 path = "."
+env = { PYO3_BUILD_EXTENSION_MODULE = "1" }
 
 # libfsspec from the installed fsspec_rs package; organizeit2 opens URLs through it.
 [[tool.hatch.build.hooks.hatch-rs.artifacts]]
