@@ -14,15 +14,12 @@ fsspec_rs = "0.2.1"
 fsspec_sys = { version = "0.2.1", optional = true }
 organizeit2 = { path = "./rust", version = "*" }
 pyo3 = { version = "0.30.1", features = ["abi3", "multiple-pymethods"] }
-<<<<<<< before updating
 
 [features]
 default = ["capi"]
 # Resolve URLs through the shared libfsspec; `direct` keeps a registry inside this extension.
 capi = ["dep:fsspec_sys"]
 direct = []
-=======
->>>>>>> after updating
 
 [profile.release]
 panic = 'abort'
