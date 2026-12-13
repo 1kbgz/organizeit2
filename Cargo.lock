@@ -79,6 +79,15 @@ checksum = "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06"
 
 [[package]]
 name = "block-buffer"
+version = "0.10.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71"
+dependencies = [
+ "generic-array",
+]
+
+[[package]]
+name = "block-buffer"
 version = "0.12.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b0f73270c90b44a606fe795a9343b4dcdde2ba004e100a2657480afc6c70dfd7"
@@ -129,7 +138,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "65c35e4b699c7e15ccbe7ee35c005e4fc0a278d22238a2857e6ce2dadeda1b06"
 dependencies = [
  "cfg-if",
- "cpufeatures",
+ "cpufeatures 0.3.2",
  "rand_core",
 ]
 
@@ -182,6 +191,15 @@ checksum = "773648b94d0e5d620f64f280777445740e61fe701025087ec8b57f45c791888b"
 
 [[package]]
 name = "cpufeatures"
+version = "0.2.17"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "cpufeatures"
 version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "792875f53bfca91efff5671af88fdc4e2522c9f2252002f23045316c3aaaba4f"
@@ -224,6 +242,7 @@ version = "0.10.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292"
 dependencies = [
+ "block-buffer 0.10.4",
  "crypto-common 0.1.7",
 ]
 
@@ -233,7 +252,7 @@ version = "0.11.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f1dd6dbb5841937940781866fa1281a1ff7bd3bf827091440879f9994983d5c2"
 dependencies = [
- "block-buffer",
+ "block-buffer 0.12.2",
  "crypto-common 0.2.2",
 ]
 
@@ -301,12 +320,28 @@ dependencies = [
 ]
 
 [[package]]
-name = "fsspec_sys"
-version = "0.2.5"
+name = "fsspec_rs"
+version = "0.4.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "00ff218b613c0c4457737a33f18d1845ea2a091f41b389058b525de0b6624fb5"
+checksum = "3a233bc2258b9c327c09a28b7a512729b26422fcaf4477356400f6250dc06af7"
 dependencies = [
- "fsspec_rs",
+ "async-trait",
+ "bytes",
+ "futures-util",
+ "object_store",
+ "percent-encoding",
+ "sha2",
+ "tokio",
+ "url",
+]
+
+[[package]]
+name = "fsspec_sys"
+version = "0.4.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c4bd81f9634ca412159eb53b76b842b91fd84ad4e70e1407208001304def0c6e"
+dependencies = [
+ "fsspec_rs 0.4.1",
 ]
 
 [[package]]
@@ -923,7 +958,7 @@ checksum = "7e036b411754132fd6b74e94b74e9a13c5cf606fa93d1885c35860d3060820b1"
 name = "organizeit2"
 version = "0.1.0"
 dependencies = [
- "fsspec_rs",
+ "fsspec_rs 0.2.5",
  "regex",
 ]
 
@@ -931,7 +966,7 @@ dependencies = [
 name = "organizeit2_py"
 version = "0.1.0"
 dependencies = [
- "fsspec_rs",
+ "fsspec_rs 0.4.1",
  "fsspec_sys",
  "organizeit2",
  "pyo3",
@@ -1463,6 +1498,17 @@ dependencies = [
  "itoa",
  "ryu",
  "serde",
+]
+
+[[package]]
+name = "sha2"
+version = "0.10.9"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283"
+dependencies = [
+ "cfg-if",
+ "cpufeatures 0.2.17",
+ "digest 0.10.7",
 ]
 
 [[package]]
